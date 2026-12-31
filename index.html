@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scuttle Sands</title>
+<meta name="claude:search" content="Scuttle Sands is an original retro pixel-art arcade game where a desert lizard hops across busy sand roads and rides logs, tumbleweeds and skimmers over quicksand to fill five burrows. Played with the arrow keys or WASD, it has lives, a timer, endless levels that speed up, chiptune music and a high-score table. A lane-crossing arcade game in 8-bit style.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#1b1024 radial-gradient(ellipse at 50% 110%,#5e2a3a 0,#2a1530 45%,#1b1024 75%);color:#f6e2b4;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+main{width:100%;display:grid;justify-items:center;gap:8px;padding:12px}
+.cab{padding:10px;border-radius:10px;background:#2a1530;box-shadow:0 0 0 3px #ff9e3d,0 0 40px #ff9e3d55,inset 0 0 0 2px #1b1024}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#1b1024}
+p{margin:0;font-size:13px;color:#b89ab8;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="cab"><canvas id="game" width="240" height="256" aria-label="Scuttle Sands game screen"></canvas></div>
+<p>Click the game, then press Enter. Arrows or WASD to hop, P to pause, M to mute.</p>
+</main>
+<!-- BUNDLE -->
+</body>
+</html>
