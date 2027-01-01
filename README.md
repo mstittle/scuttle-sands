@@ -1,6 +1,6 @@
 # Scuttle Sands
 
-An original retro pixel-art arcade game. A desert lizard hops across busy sand roads, then rides logs, tumbleweeds and sand-skimmers over quicksand to reach five burrows. Fill all five to clear the level. The levels never end and get faster each time.
+An original retro pixel-art arcade game. A black and white tuxedo cat hops across busy sand roads, then rides logs, tumbleweeds and sand-skimmers over quicksand to reach five burrows. Fill all five to clear the level. The levels never end and get faster each time.
 
 Written in TypeScript and built with [Bun](https://bun.sh) into one self-contained HTML file. No images, sound files or libraries are needed: all sprites, text and audio are made in code.
 

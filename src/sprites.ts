@@ -28,63 +28,140 @@ function bitmap(ctx: CanvasRenderingContext2D, rows: string[], palette: Record<s
   });
 }
 
-// ---------- Lizard ----------
+// ---------- Cat ----------
 
-const LIZARD_PALETTE = { k: "#1f3a14", g: "#6cc644", y: "#f5d547", e: "#120a06", h: "#a8e86f" };
+// k is a pale rim, so a black cat shows up on the dark screens too.
+const CAT_PALETTE = { k: "#e6ebff", b: "#25263c", s: "#4b4f72", w: "#fffaf0", g: "#a6d93a", e: "#120a06", p: "#ff8fa0" };
 
-const LIZARD_HEAD = [
-  "......kkkk......",
-  ".....kghhgk.....",
-  ".....keggek.....",
-  ".....kggggk.....",
-];
-const LIZARD_IDLE = [
-  ...LIZARD_HEAD,
-  "..k...kggk...k..",
-  "..kgk.kggk.kgk..",
-  "...kgkggggkgk...",
-  "....kggyyggk....",
-  ".....kgyygk.....",
-  "...kgkggggkgk...",
-  "..kgk.kggk.kgk..",
-  "..k...kggk...k..",
-  "......kggk......",
-  ".......kgk......",
-  "........kgk.....",
-  ".........kk.....",
-];
-const LIZARD_HOP = [
-  ...LIZARD_HEAD,
-  ".k....kggk....k.",
-  ".kgk..kggk..kgk.",
-  "..kgkkggggkkgk..",
-  "....kggyyggk....",
-  ".....kgyygk.....",
-  ".....kggggk.....",
-  "..kgkkggggkkgk..",
-  ".kgk..kggk..kgk.",
-  ".k....kggk....k.",
-  "......kgk.......",
-  ".....kgk........",
-  ".....kk.........",
-];
+// Seen from the side facing right, from behind, and from the front. The second of each is mid-hop.
+const CAT = {
+  side0: [
+    "................",
+    ".........k...k..",
+    ".kk.....kbk.kbk.",
+    "kwwk....kbbkbbk.",
+    "kwwk...kbbbbbbbk",
+    "kbbk...kbbbgbbgk",
+    ".kbbk..kbbbgbwgk",
+    "..kbk..kbbbbwwpk",
+    "..kbbkkkbbbwwwwk",
+    "...kbbbbbbbwwwk.",
+    "...kbbbbbbbwwk..",
+    "...kbbbbbbbbbk..",
+    "...kbbkkkkkbbk..",
+    "...kbbk...kbbk..",
+    "...kwwk...kwwk..",
+    "....kk.....kk...",
+  ],
+  side1: [
+    "................",
+    ".........k...k..",
+    ".kk.....kbk.kbk.",
+    "kwwk....kbbkbbk.",
+    "kwwk...kbbbbbbbk",
+    "kbbk...kbbbgbbgk",
+    ".kbbk..kbbbgbwgk",
+    "..kbk..kbbbbwwpk",
+    "..kbbkkkbbbwwwwk",
+    "...kbbbbbbbwwwk.",
+    "...kbbbbbbbwwk..",
+    "...kbbbbbbbbbk..",
+    "..kbbbkkkkkbbbk.",
+    ".kbbkk.....kkbbk",
+    "kwwk.........kwk",
+    ".kk...........k.",
+  ],
+  back0: [
+    "...k........k...",
+    "..kbk......kbk..",
+    "..kbbkkkkkkbbk..",
+    "..kbbbbbbbbbbk..",
+    "..kbssbbbbbbbk..",
+    "..kbbbbbbbbbbk..",
+    "...kbbbbbbbbk...",
+    "....kbbbbbbk....",
+    "...kbbbwwbbbk...",
+    "..kbbbbwwbbbbk..",
+    "..kbbbbssbbbbk..",
+    "..kbbbbssbbbbk..",
+    "..kbbbbssbbbbk..",
+    "..kwwbkbbkbwwk..",
+    "..kwwk.kk.kwwk..",
+    "...kk......kk...",
+  ],
+  back1: [
+    "...k........k...",
+    "..kbk......kbk..",
+    "..kbbkkkkkkbbk..",
+    "..kbbbbbbbbbbk..",
+    "..kbssbbbbbbbk..",
+    "..kbbbbbbbbbbk..",
+    "...kbbbbbbbbk...",
+    ".kk.kbbbbbbk.kk.",
+    "kwwkbbbwwbbbkwwk",
+    ".kbbbbbwwbbbbbk.",
+    "..kkbbbssbbbkk..",
+    "...kbbbssbbbk...",
+    "..kbbbbssbbbbk..",
+    ".kwwbbkbbkbbwwk.",
+    ".kwwkk.kk.kkwwk.",
+    "..kk........kk..",
+  ],
+  front0: [
+    "...k........k...",
+    "..kbk......kbk..",
+    "..kpbkkkkkkbpk..",
+    "..kbbbbwwbbbbk..",
+    "..kbggbwwbggbk..",
+    "..kbgebwwbegbk..",
+    "..kbbwwppwwbbk..",
+    "...kbwwwwwwbk...",
+    "....kbwwwwbk....",
+    "...kbbwwwwbbk...",
+    "..kbbbwwwwbbbk..",
+    "..kbbbbwwbbbbk..",
+    "..kbbbbwwbbbbk..",
+    "..kbwwbkkbwwbk..",
+    "..kwwwk..kwwwk..",
+    "...kkk....kkk...",
+  ],
+  front1: [
+    "...k........k...",
+    "..kbk......kbk..",
+    "..kpbkkkkkkbpk..",
+    "..kbbbbwwbbbbk..",
+    "..kbggbwwbggbk..",
+    "..kbgebwwbegbk..",
+    "..kbbwwppwwbbk..",
+    "...kbwwwwwwbk...",
+    ".kk.kbwwwwbk.kk.",
+    "kwwkbbwwwwbbkwwk",
+    ".kbbbbwwwwbbbbk.",
+    "..kkbbbwwbbbkk..",
+    "..kbbbbwwbbbbk..",
+    ".kwwbbkkkkbbwwk.",
+    ".kwwkk....kkwwk.",
+    "..kk........kk..",
+  ],
+};
 
-const ROTATION: Record<Dir, number> = { up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2 };
+const VIEW = { up: "back", down: "front", left: "side", right: "side" } as const;
 
-export function lizardSprite(frame: 0 | 1): Sprite {
-  return cached(`lizard${frame}`, TILE, TILE, (ctx) =>
-    bitmap(ctx, frame ? LIZARD_HOP : LIZARD_IDLE, LIZARD_PALETTE));
+function catSprite(facing: Dir, frame: 0 | 1): Sprite {
+  return cached(`cat-${facing}-${frame}`, TILE, TILE, (ctx) => {
+    if (facing === "left") {
+      ctx.translate(TILE, 0);
+      ctx.scale(-1, 1);
+    }
+    bitmap(ctx, CAT[`${VIEW[facing]}${frame}`], CAT_PALETTE);
+  });
 }
 
-export function drawLizard(
+export function drawCat(
   ctx: CanvasRenderingContext2D, x: number, y: number, facing: Dir, frame: 0 | 1, scale = 1,
 ): void {
   const size = TILE * scale;
-  ctx.save();
-  ctx.translate(Math.round(x + size / 2), Math.round(y + size / 2));
-  ctx.rotate(ROTATION[facing]);
-  ctx.drawImage(lizardSprite(frame), -size / 2, -size / 2, size, size);
-  ctx.restore();
+  ctx.drawImage(catSprite(facing, frame), Math.round(x + size / 2) - size / 2, Math.round(y + size / 2) - size / 2, size, size);
 }
 
 // ---------- Vehicles (drawn facing right, flipped for left lanes) ----------

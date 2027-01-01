@@ -1,4 +1,4 @@
-// The lizard: creation, hopping and riding platforms.
+// The cat: creation, hopping and riding platforms.
 
 import { GOAL_ROW, HOP_DURATION, START_COL, START_ROW, TILE, WIDTH } from "./config";
 import { isRiverRow } from "./lanes";

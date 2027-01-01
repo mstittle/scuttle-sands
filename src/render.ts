@@ -9,7 +9,7 @@ import { laneEntities } from "./lanes";
 import { renderPos } from "./player";
 import { topScore } from "./scores";
 import { speedLabel } from "./settings";
-import { drawCactus, drawLizard, drawRock, platformSprite, vehicleSprite } from "./sprites";
+import { drawCactus, drawCat, drawRock, platformSprite, vehicleSprite } from "./sprites";
 import type { Death, GameState, Lane } from "./types";
 import { makeCanvas, rect, seededRandom } from "./utils";
 
@@ -114,7 +114,7 @@ function drawLane(ctx: CanvasRenderingContext2D, lane: Lane, t: number): void {
 
 function drawFilledBurrows(ctx: CanvasRenderingContext2D, burrows: boolean[]): void {
   burrows.forEach((full, i) => {
-    if (full) drawLizard(ctx, BURROW_COLS[i]! * TILE, rowY(GOAL_ROW), "down", 0);
+    if (full) drawCat(ctx, BURROW_COLS[i]! * TILE, rowY(GOAL_ROW), "down", 0);
   });
 }
 
@@ -124,7 +124,7 @@ function drawDeath(ctx: CanvasRenderingContext2D, death: Death, progress: number
   if (death.cause === "sink") {
     const r = 2 + progress * 7;
     ctx.globalAlpha = 1 - progress;
-    drawLizard(ctx, x + 8 * progress * 0.5, y + 8 * progress * 0.5, "up", 0, 1 - progress * 0.5);
+    drawCat(ctx, x + 8 * progress * 0.5, y + 8 * progress * 0.5, "up", 0, 1 - progress * 0.5);
     ctx.globalAlpha = 1;
     for (let a = 0; a < 8; a++) {
       const ang = a * (Math.PI / 4) + progress * 4;
@@ -137,7 +137,7 @@ function drawDeath(ctx: CanvasRenderingContext2D, death: Death, progress: number
   const spread = 2 + n * 2;
   for (let i = 0; i < 8; i++) {
     const ang = (i / 8) * Math.PI * 2;
-    rect(ctx, x + 7 + Math.cos(ang) * spread, y + 7 + Math.sin(ang) * spread, 2, 2, i % 2 ? "#6cc644" : "#ff4a3d");
+    rect(ctx, x + 7 + Math.cos(ang) * spread, y + 7 + Math.sin(ang) * spread, 2, 2, i % 2 ? "#25263c" : "#ff4a3d");
   }
   drawText(ctx, "*", x + 6, y + 5, "#fff59d");
 }
@@ -148,7 +148,7 @@ function drawPlayer(ctx: CanvasRenderingContext2D, state: GameState): void {
   const hopping = pos.lift > 0.5;
   // Shadow when airborne.
   if (hopping) rect(ctx, pos.x + 4, rowY(0) + pos.y + 13, 8, 2, "rgba(0,0,0,0.25)");
-  drawLizard(ctx, pos.x, rowY(0) + pos.y - pos.lift, p.facing, hopping ? 1 : 0);
+  drawCat(ctx, pos.x, rowY(0) + pos.y - pos.lift, p.facing, hopping ? 1 : 0);
 }
 
 // ---------- HUD ----------
@@ -164,8 +164,8 @@ function drawHud(ctx: CanvasRenderingContext2D, state: GameState): void {
   drawText(ctx, String(state.level), WIDTH - 4, 9, COLORS.hudText, 1, "right");
 
   const by = HUD_TOP + ROWS * TILE;
-  // Lives as mini lizards.
-  for (let i = 0; i < state.lives - 1; i++) drawLizard(ctx, 2 + i * 11, by + 4, "up", 0, 0.625);
+  // Lives as cats.
+  for (let i = 0; i < state.lives - 1; i++) drawCat(ctx, 3 + i * 17, by + 2, "down", 0);
   // Timer bar, emptying right to left.
   const frac = Math.max(0, state.timeLeft / CROSSING_TIME);
   const barW = 120;

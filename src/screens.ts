@@ -2,7 +2,7 @@
 
 import { COLORS, HEIGHT, SPEEDS, WIDTH } from "./config";
 import { drawText } from "./font";
-import { drawLizard } from "./sprites";
+import { drawCat } from "./sprites";
 import { speedLabel } from "./settings";
 import type { GameState } from "./types";
 import { rect } from "./utils";
@@ -44,9 +44,9 @@ export function renderTitle(ctx: CanvasRenderingContext2D, state: GameState): vo
   dim(ctx, 0.82);
   drawText(ctx, "SCUTTLE", WIDTH / 2, 22, COLORS.hudAccent, 4, "center", "#5e2a10");
   drawText(ctx, "SANDS", WIDTH / 2, 46, "#f5d547", 4, "center", "#5e2a10");
-  // A lizard scampering under the logo.
+  // A cat scampering under the logo.
   const lx = ((state.clock * 40) % (WIDTH + 32)) - 16;
-  drawLizard(ctx, lx, 70, "right", Math.floor(state.clock * 8) % 2 ? 1 : 0);
+  drawCat(ctx, lx, 70, "right", Math.floor(state.clock * 8) % 2 ? 1 : 0);
   scoreTable(ctx, state, 94);
   speedSelector(ctx, state, 186);
   if (blink(state.clock)) drawText(ctx, "PRESS ENTER OR SPACE", WIDTH / 2, 198, COLORS.hudText, 1, "center");
